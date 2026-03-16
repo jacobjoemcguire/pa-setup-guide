@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Signal Flow Schematic</title>
+<link rel="stylesheet" href="../css/shared.css">
+<style>
+/* Page-specific styles */
+.schematic { max-width: 1000px; margin: 0 auto; }
+.legend { max-width: 1000px; gap: 16px; }
+.legend-item { font-size: 11px; gap: 5px; }
+.note { max-width: 1000px; line-height: 1.6; }
+.lt { font-size: 13px; }
+.conn { fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.c-v1 { stroke: var(--color-vox1); }
+.c-v2 { stroke: var(--color-vox2); }
+.c-v3 { stroke: var(--color-vox3); }
+.c-ki { stroke: var(--color-kick); }
+.c-sn { stroke: var(--color-snare); }
+.c-gt { stroke: var(--color-guitar); }
+.c-ba { stroke: var(--color-bass); stroke-dasharray: 8 4; }
+.c-fh { stroke: var(--color-foh-text); }
+.c-m1 { stroke: var(--color-mon1); }
+.c-m2 { stroke: var(--color-mon2); }
+.c-m3 { stroke: var(--color-mon3); }
+.c-m4 { stroke: var(--color-mon4); }
+.c-sb { stroke: var(--color-foh-text); stroke-dasharray: 8 4; }
+.c-wi { stroke: var(--color-subtle); stroke-dasharray: 4 4; stroke-width: 1.5; }
+.c-fx1 { stroke: var(--color-fx-text); }
+.c-fx2 { stroke: var(--color-fx); }
+.bi { fill: var(--color-surface); stroke: var(--color-border); stroke-width: 1; }
+.bo { fill: var(--color-surface); stroke: var(--color-border); stroke-width: 1; }
+.bfx { fill: var(--color-fx-bg); stroke: var(--color-fx); stroke-width: 1; }
+.bm { fill: var(--color-mixer); stroke: none; }
+.mt { fill: var(--color-bg); font-size: 15px; font-weight: 600; }
+.ms { fill: var(--color-subtle); font-size: 11px; }
+.md { fill: #444441; stroke-width: 0.5; }
+.di { stroke-width: 1.5; fill: var(--color-bg); }
+</style>
+</head>
+<body>
+
+<h1>Signal flow schematic</h1>
+<p class="subtitle">All connections XLR · Inputs left · Outboard FX centre-bottom · Outputs right</p>
+
+<div class="schematic">
+<svg width="100%" viewBox="0 0 1000 760">
+
+<text class="sec" x="105" y="20" text-anchor="middle">INPUTS</text>
+<text class="sec" x="890" y="20" text-anchor="middle">OUTPUTS</text>
+
+<!-- ==================== INPUT BOXES ==================== -->
+
+<rect class="bi" x="20" y="38" width="175" height="46" rx="8"/>
+<circle cx="13" cy="61" r="5" class="di" stroke="#0F6E56"/>
+<text class="lt" x="34" y="55" fill="#0F6E56">Vocal 1 — Singer</text>
+<text class="ls" x="34" y="72">Dynamic mic · XLR</text>
+<text class="lc" x="183" y="65" text-anchor="end">Ch 1</text>
+
+<rect class="bi" x="20" y="100" width="175" height="46" rx="8"/>
+<circle cx="13" cy="123" r="5" class="di" stroke="#1D9E75"/>
+<text class="lt" x="34" y="117" fill="#1D9E75">Vocal 2 — Guitarist</text>
+<text class="ls" x="34" y="134">Dynamic mic · XLR</text>
+<text class="lc" x="183" y="127" text-anchor="end">Ch 2</text>
+
+<rect class="bi" x="20" y="162" width="175" height="46" rx="8"/>
+<circle cx="13" cy="185" r="5" class="di" stroke="#5DCAA5"/>
+<text class="lt" x="34" y="179" fill="#5DCAA5">Vocal 3 — Bassist</text>
+<text class="ls" x="34" y="196">Dynamic mic · XLR</text>
+<text class="lc" x="183" y="189" text-anchor="end">Ch 3</text>
+
+<rect class="bi" x="20" y="240" width="175" height="46" rx="8"/>
+<circle cx="13" cy="263" r="5" class="di" stroke="#A32D2D"/>
+<text class="lt" x="34" y="257" fill="#A32D2D">Kick drum</text>
+<text class="ls" x="34" y="274">Dynamic mic · XLR</text>
+<text class="lc" x="183" y="267" text-anchor="end">Ch 4</text>
+
+<rect class="bi" x="20" y="302" width="175" height="46" rx="8"/>
+<circle cx="13" cy="325" r="5" class="di" stroke="#E24B4A"/>
+<text class="lt" x="34" y="319" fill="#E24B4A">Snare</text>
+<text class="ls" x="34" y="336">Dynamic mic · XLR</text>
+<text class="lc" x="183" y="329" text-anchor="end">Ch 5</text>
+
+<rect class="bi" x="20" y="380" width="175" height="46" rx="8"/>
+<circle cx="13" cy="403" r="5" class="di" stroke="#534AB7"/>
+<text class="lt" x="34" y="397" fill="#534AB7">Guitar amp</text>
+<text class="ls" x="34" y="414">Mic'd · XLR</text>
+<text class="lc" x="183" y="407" text-anchor="end">Ch 6</text>
+
+<rect class="bi" x="20" y="442" width="175" height="46" rx="8"/>
+<circle cx="13" cy="465" r="5" class="di" stroke="#3C3489"/>
+<text class="lt" x="34" y="459" fill="#3C3489">Bass guitar</text>
+<text class="ls" x="34" y="476">DI box · XLR</text>
+<text class="lc" x="183" y="469" text-anchor="end">Ch 7</text>
+
+
+<!-- ==================== MIXER ==================== -->
+
+<rect class="bm" x="380" y="38" width="230" height="454" rx="12"/>
+
+<text class="mt" x="495" y="80" text-anchor="middle">Digital mixer</text>
+
+<text class="ms" x="495" y="110" text-anchor="middle">Per-channel processing</text>
+<text class="ms" x="495" y="126" text-anchor="middle">EQ · Compression · Gate</text>
+<line class="md" x1="410" y1="142" x2="580" y2="142" stroke="#444441"/>
+
+<text class="ms" x="495" y="162" text-anchor="middle">Built-in FX (available</text>
+<text class="ms" x="495" y="178" text-anchor="middle">for non-vocal channels)</text>
+<line class="md" x1="410" y1="194" x2="580" y2="194" stroke="#444441"/>
+
+<text class="ms" x="495" y="214" text-anchor="middle">Scene recall</text>
+<text class="ms" x="495" y="230" text-anchor="middle">Save full mix per venue</text>
+<line class="md" x1="410" y1="248" x2="580" y2="248" stroke="#444441"/>
+
+<text class="ms" x="410" y="270">Main L/R bus</text>
+<text class="ms" x="410" y="290">Aux 1 — Singer mon</text>
+<text class="ms" x="410" y="308">Aux 2 — Guitar mon</text>
+<text class="ms" x="410" y="326">Aux 3 — Bass mon</text>
+<text class="ms" x="410" y="344">Aux 4 — Drum mon</text>
+<line class="md" x1="410" y1="358" x2="580" y2="358" stroke="#444441"/>
+<text class="ms" x="410" y="378">Aux 5 — Compressor send</text>
+<text class="ms" x="410" y="396">Aux 6 — Reverb/delay send</text>
+<line class="md" x1="410" y1="412" x2="580" y2="412" stroke="#444441"/>
+<text class="ms" x="410" y="432">Sub / matrix out</text>
+<line class="md" x1="410" y1="448" x2="580" y2="448" stroke="#444441"/>
+<text class="ms" x="410" y="468">Wi-Fi / app control</text>
+
+
+<!-- ==================== OUTBOARD FX ==================== -->
+
+<text class="sec" x="495" y="530" text-anchor="middle">OUTBOARD FX — VOCAL PROCESSING</text>
+
+<rect class="bfx" x="320" y="546" width="160" height="56" rx="8"/>
+<text class="lt" x="400" y="568" text-anchor="middle" fill="#72243E">Compressor</text>
+<text class="ls" x="400" y="584" text-anchor="middle">Rack · Aux 5 send/return</text>
+
+<rect class="bfx" x="520" y="546" width="160" height="56" rx="8"/>
+<text class="lt" x="600" y="568" text-anchor="middle" fill="#993556">Delay / reverb</text>
+<text class="ls" x="600" y="584" text-anchor="middle">Rack · Aux 6 send/return</text>
+
+<!-- FX send lines: mixer bottom → down → into FX boxes -->
+<!-- Comp send: mixer y=378 exit bottom at x=430 -->
+<path class="conn c-fx1" d="M430 492 L430 569 L480 569" marker-end="url(#a-fx1)"/>
+<text class="ls" x="432" y="520">Send 5</text>
+
+<!-- Comp return: FX box left → down → back into mixer bottom -->
+<path class="conn c-fx1" d="M320 569 L290 569 L290 510 L400 510 L400 492"/>
+<text class="ls" x="292" y="548">Return</text>
+
+<!-- Reverb send: mixer y=396 exit bottom at x=560 -->
+<path class="conn c-fx2" d="M560 492 L560 546"/>
+<text class="ls" x="562" y="520">Send 6</text>
+
+<!-- Reverb return: FX box right → down → loop back into mixer -->
+<path class="conn c-fx2" d="M680 569 L710 569 L710 510 L590 510 L590 492"/>
+<text class="ls" x="692" y="548">Return</text>
+
+
+<!-- ==================== OUTPUT BOXES ==================== -->
+
+<rect class="bo" x="790" y="38" width="175" height="56" rx="8"/>
+<circle cx="971" cy="66" r="5" class="di" stroke="#185FA5"/>
+<text class="lt" x="804" y="58" fill="#185FA5">FOH speakers</text>
+<text class="ls" x="804" y="74">Main L/R via 1600W amp</text>
+<text class="ls" x="804" y="87">Passive tops · Existing</text>
+
+<rect class="bo" x="790" y="114" width="175" height="46" rx="8"/>
+<circle cx="971" cy="137" r="5" class="di" stroke="#BA7517"/>
+<text class="lt" x="804" y="131" fill="#BA7517">Monitor 1 — Singer</text>
+<text class="ls" x="804" y="148">Active wedge · Aux 1</text>
+
+<rect class="bo" x="790" y="176" width="175" height="46" rx="8"/>
+<circle cx="971" cy="199" r="5" class="di" stroke="#EF9F27"/>
+<text class="lt" x="804" y="193" fill="#EF9F27">Monitor 2 — Guitar</text>
+<text class="ls" x="804" y="210">Active wedge · Aux 2</text>
+
+<rect class="bo" x="790" y="238" width="175" height="46" rx="8"/>
+<circle cx="971" cy="261" r="5" class="di" stroke="#D85A30"/>
+<text class="lt" x="804" y="255" fill="#D85A30">Monitor 3 — Bass</text>
+<text class="ls" x="804" y="272">Active wedge · Aux 3</text>
+
+<rect class="bo" x="790" y="300" width="175" height="46" rx="8"/>
+<circle cx="971" cy="323" r="5" class="di" stroke="#F0997B"/>
+<text class="lt" x="804" y="317" fill="#F0997B">Monitor 4 — Drums</text>
+<text class="ls" x="804" y="334">Active wedge · Aux 4</text>
+
+<rect class="bo" x="790" y="370" width="175" height="46" rx="8"/>
+<circle cx="971" cy="393" r="5" class="di" stroke="#185FA5"/>
+<text class="lt" x="804" y="387" fill="#185FA5">Subwoofer</text>
+<text class="ls" x="804" y="404">Active · Matrix/aux out</text>
+
+<rect class="bo" x="790" y="440" width="175" height="46" rx="8"/>
+<circle cx="971" cy="463" r="5" class="di" stroke="#B4B2A9"/>
+<text class="lt" x="804" y="457" fill="#B4B2A9">Phone / tablet</text>
+<text class="ls" x="804" y="474">Wi-Fi app control</text>
+
+
+<!-- ==================== INPUT CONNECTIONS ==================== -->
+<!-- Staggered vertical x positions: 280, 290, 300, 310, 320, 330, 340 -->
+
+<path class="conn c-v1" d="M195 61 L280 61 L280 80 L380 80"/>
+<path class="conn c-v2" d="M195 123 L290 123 L290 105 L380 105"/>
+<path class="conn c-v3" d="M195 185 L300 185 L300 130 L380 130"/>
+<path class="conn c-ki" d="M195 263 L310 263 L310 200 L380 200"/>
+<path class="conn c-sn" d="M195 325 L320 325 L320 240 L380 240"/>
+<path class="conn c-gt" d="M195 403 L330 403 L330 340 L380 340"/>
+<path class="conn c-ba" d="M195 465 L340 465 L340 410 L380 410"/>
+
+
+<!-- ==================== OUTPUT CONNECTIONS ==================== -->
+<!-- Staggered vertical x positions: 660, 670, 680, 690, 700, 720, 740 -->
+
+<path class="conn c-fh" d="M610 270 L660 270 L660 66 L790 66"/>
+<path class="conn c-m1" d="M610 290 L670 290 L670 137 L790 137"/>
+<path class="conn c-m2" d="M610 308 L680 308 L680 199 L790 199"/>
+<path class="conn c-m3" d="M610 326 L690 326 L690 261 L790 261"/>
+<path class="conn c-m4" d="M610 344 L700 344 L700 323 L790 323"/>
+<path class="conn c-sb" d="M610 432 L720 432 L720 393 L790 393"/>
+<path class="conn c-wi" d="M610 468 L740 468 L740 463 L790 463"/>
+
+
+<!-- ==================== ARROW MARKERS ==================== -->
+<defs>
+<marker id="a-fx1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#72243E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker>
+<marker id="a-fx2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#993556" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker>
+</defs>
+
+<!-- ==================== AUX USAGE NOTE ==================== -->
+<rect x="320" y="630" width="360" height="110" rx="8" fill="#F1EFE8" stroke="#D3D1C7" stroke-width="0.5"/>
+<text class="lt" x="500" y="655" text-anchor="middle" fill="#2C2C2A">Aux bus allocation (6 total)</text>
+<text class="ls" x="340" y="676">Aux 1-4 · Monitor sends (1 per band member)</text>
+<text class="ls" x="340" y="694">Aux 5 · Compressor send (vocals)</text>
+<text class="ls" x="340" y="712">Aux 6 · Delay/reverb send (vocals)</text>
+<text class="ls" x="340" y="730">All 6 buses used — no spares on XR18</text>
+
+</svg>
+</div>
+
+<div class="legend">
+<div class="legend-item"><div class="legend-line" style="background:#0F6E56"></div>Vox 1</div>
+<div class="legend-item"><div class="legend-line" style="background:#1D9E75"></div>Vox 2</div>
+<div class="legend-item"><div class="legend-line" style="background:#5DCAA5"></div>Vox 3</div>
+<div class="legend-item"><div class="legend-line" style="background:#A32D2D"></div>Kick</div>
+<div class="legend-item"><div class="legend-line" style="background:#E24B4A"></div>Snare</div>
+<div class="legend-item"><div class="legend-line" style="background:#534AB7"></div>Guitar</div>
+<div class="legend-item"><div class="legend-line dashed" style="--c:#3C3489"></div>Bass DI</div>
+<div class="legend-item"><div class="legend-line" style="background:#185FA5"></div>FOH</div>
+<div class="legend-item"><div class="legend-line" style="background:#BA7517"></div>Mon 1</div>
+<div class="legend-item"><div class="legend-line" style="background:#EF9F27"></div>Mon 2</div>
+<div class="legend-item"><div class="legend-line" style="background:#D85A30"></div>Mon 3</div>
+<div class="legend-item"><div class="legend-line" style="background:#F0997B"></div>Mon 4</div>
+<div class="legend-item"><div class="legend-line dashed" style="--c:#185FA5"></div>Sub</div>
+<div class="legend-item"><div class="legend-line" style="background:#72243E"></div>Comp FX</div>
+<div class="legend-item"><div class="legend-line" style="background:#D4537E"></div>Rev/dly FX</div>
+</div>
+
+<div class="note">
+<strong>Important note on aux bus count:</strong> With 4 monitor sends + 2 outboard FX sends, all 6 aux buses on the Behringer XR18 are fully used. If you need headroom for future expansion (e.g. a 5th monitor or additional FX routing), the Behringer X32 Rack offers 16 mix buses for around £599. The sub can be fed from a matrix output or by splitting the main L/R, freeing up the aux buses for monitors and FX only.
+</div>
+
+<footer>Signal flow schematic · 7 inputs · 6 aux sends (4 monitors + 2 FX) · Main L/R + sub out + Wi-Fi</footer>
+
+</body>
+</html>

@@ -1,0 +1,152 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&display=swap');
+
+/* ==================== Design tokens ==================== */
+:root {
+  --color-bg: #FAF9F6;
+  --color-text: #2C2C2A;
+  --color-muted: #888780;
+  --color-subtle: #B4B2A9;
+  --color-border: #D3D1C7;
+  --color-surface: #F1EFE8;
+  --color-mixer: #2C2C2A;
+
+  /* Colour palette */
+  --color-performer: #5DCAA5;
+  --color-performer-bg: #E1F5EE;
+  --color-performer-text: #0F6E56;
+
+  --color-drums: #F09595;
+  --color-drums-bg: #FCEBEB;
+  --color-drums-text: #A32D2D;
+
+  --color-instrument: #AFA9EC;
+  --color-instrument-bg: #EEEDFE;
+  --color-instrument-text: #534AB7;
+
+  --color-monitor: #EF9F27;
+  --color-monitor-bg: #FAEEDA;
+  --color-monitor-text: #BA7517;
+
+  --color-foh: #85B7EB;
+  --color-foh-bg: #E6F1FB;
+  --color-foh-text: #185FA5;
+
+  --color-fx: #D4537E;
+  --color-fx-bg: #FBEAF0;
+  --color-fx-text: #72243E;
+
+  /* Vocals (3 shades) */
+  --color-vox1: #0F6E56;
+  --color-vox2: #1D9E75;
+  --color-vox3: #5DCAA5;
+
+  /* Drums (2 shades) */
+  --color-kick: #A32D2D;
+  --color-snare: #E24B4A;
+
+  /* Instruments */
+  --color-guitar: #534AB7;
+  --color-bass: #3C3489;
+
+  /* Monitors (4 shades) */
+  --color-mon1: #BA7517;
+  --color-mon2: #EF9F27;
+  --color-mon3: #D85A30;
+  --color-mon4: #F0997B;
+}
+
+/* ==================== Base reset & layout ==================== */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: var(--color-bg);
+  font-family: 'DM Sans', sans-serif;
+  color: var(--color-text);
+  padding: 40px 20px;
+  min-height: 100vh;
+}
+
+/* ==================== Typography ==================== */
+h1 {
+  font-size: 22px;
+  font-weight: 600;
+  text-align: center;
+  margin-bottom: 4px;
+}
+
+.subtitle {
+  font-size: 13px;
+  color: var(--color-muted);
+  text-align: center;
+  margin-bottom: 36px;
+}
+
+/* ==================== SVG shared text classes ==================== */
+svg text { font-family: 'DM Sans', sans-serif; }
+.lt { font-size: 14px; font-weight: 600; }
+.ls { font-size: 11px; fill: var(--color-muted); }
+.lc { font-size: 10px; fill: var(--color-subtle); font-weight: 500; }
+.sec { font-size: 11px; font-weight: 600; fill: var(--color-subtle); letter-spacing: 1.5px; }
+
+/* ==================== Legend ==================== */
+.legend {
+  margin: 28px auto 0;
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: #5F5E5A;
+}
+
+.legend-swatch {
+  width: 20px;
+  height: 14px;
+  border-radius: 3px;
+  flex-shrink: 0;
+  border: 1px solid;
+}
+
+.legend-line {
+  width: 24px;
+  height: 3px;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+.legend-line.dashed {
+  background: repeating-linear-gradient(90deg, var(--c) 0, var(--c) 8px, transparent 8px, transparent 12px);
+}
+
+/* ==================== Note block ==================== */
+.note {
+  margin: 24px auto 0;
+  padding: 16px 20px;
+  background: var(--color-surface);
+  border-radius: 8px;
+  font-size: 12px;
+  color: #5F5E5A;
+  line-height: 1.7;
+}
+
+.note strong {
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.note ul { margin: 8px 0 0 18px; }
+.note li { margin-bottom: 4px; }
+
+/* ==================== Footer ==================== */
+footer {
+  text-align: center;
+  margin-top: 24px;
+  font-size: 11px;
+  color: var(--color-subtle);
+}

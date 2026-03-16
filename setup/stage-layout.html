@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stage Layout Plan</title>
+<link rel="stylesheet" href="../css/shared.css">
+<style>
+/* Page-specific styles */
+.stage-wrap { max-width: 800px; margin: 0 auto; }
+.legend { max-width: 800px; }
+.note { max-width: 800px; }
+.stage-floor { fill: none; stroke: var(--color-subtle); stroke-width: 1.5; }
+.stage-edge { fill: var(--color-border); opacity: 0.35; }
+.amp { fill: var(--color-instrument-bg); stroke: var(--color-instrument); stroke-width: 1; }
+.performer { fill: var(--color-performer-bg); stroke: var(--color-performer); stroke-width: 1; }
+.monitor { fill: var(--color-monitor-bg); stroke: var(--color-monitor); stroke-width: 1; }
+.drums { fill: var(--color-drums-bg); stroke: var(--color-drums); stroke-width: 1; }
+.foh { fill: var(--color-foh-bg); stroke: var(--color-foh); stroke-width: 1; }
+.sub-box { fill: var(--color-foh-bg); stroke: var(--color-foh); stroke-width: 1; }
+.mixer { fill: var(--color-mixer); stroke: none; }
+.mixer-text { fill: var(--color-bg); font-size: 13px; font-weight: 600; }
+.mixer-sub { fill: var(--color-subtle); font-size: 10px; }
+.mon-label { font-size: 10px; fill: var(--color-monitor-text); font-weight: 500; }
+.arrow-hint { fill: none; stroke: var(--color-border); stroke-width: 1; }
+</style>
+</head>
+<body>
+
+<h1>Stage layout plan</h1>
+<p class="subtitle">Audience perspective · Physical placement only · No cable runs shown</p>
+
+<div class="stage-wrap">
+<svg width="100%" viewBox="0 0 800 680">
+
+<!-- Stage floor -->
+<rect class="stage-floor" x="100" y="60" width="600" height="420" rx="4"/>
+
+<!-- Stage edge -->
+<rect class="stage-edge" x="100" y="472" width="600" height="8" rx="3"/>
+
+<!-- Stage labels -->
+<text class="sec" x="116" y="54">STAGE RIGHT (SR)</text>
+<text class="sec" x="684" y="54" text-anchor="end">STAGE LEFT (SL)</text>
+<text class="ls" x="116" y="78">Back of stage</text>
+
+<!-- ==================== BACK ROW: Amps + Drums ==================== -->
+
+<!-- Bass amp — SR back -->
+<rect class="amp" x="135" y="95" width="120" height="55" rx="8"/>
+<text class="lt" x="195" y="117" text-anchor="middle" fill="#534AB7">Bass amp</text>
+<text class="ls" x="195" y="135" text-anchor="middle">DI out · SR</text>
+
+<!-- Drums — centre back -->
+<rect class="drums" x="310" y="85" width="180" height="75" rx="8"/>
+<text class="lt" x="400" y="115" text-anchor="middle" fill="#A32D2D">Drums</text>
+<text class="ls" x="400" y="133" text-anchor="middle">Kick + snare mic'd</text>
+<text class="ls" x="400" y="148" text-anchor="middle">Centre back</text>
+
+<!-- Guitar amp — SL back -->
+<rect class="amp" x="545" y="95" width="120" height="55" rx="8"/>
+<text class="lt" x="605" y="117" text-anchor="middle" fill="#534AB7">Guitar amp</text>
+<text class="ls" x="605" y="135" text-anchor="middle">Mic'd · SL</text>
+
+<!-- ==================== DRUM MONITOR ==================== -->
+
+<rect class="monitor" x="362" y="182" width="76" height="30" rx="6"/>
+<text class="mon-label" x="400" y="201" text-anchor="middle">Mon 4</text>
+<text class="ls" x="400" y="228" text-anchor="middle">Drum mix</text>
+
+<!-- ==================== MIDDLE ROW: Performers ==================== -->
+
+<!-- Bassist — SR -->
+<rect class="performer" x="140" y="260" width="110" height="44" rx="8"/>
+<text class="lt" x="195" y="286" text-anchor="middle" fill="#0F6E56">Bassist</text>
+
+<!-- Guitarist — SL -->
+<rect class="performer" x="550" y="260" width="110" height="44" rx="8"/>
+<text class="lt" x="605" y="286" text-anchor="middle" fill="#0F6E56">Guitarist</text>
+
+<!-- ==================== SIDE MONITORS ==================== -->
+
+<!-- Mon 3 — Bass/vox, in front of bassist -->
+<rect class="monitor" x="157" y="322" width="76" height="30" rx="6"/>
+<text class="mon-label" x="195" y="341" text-anchor="middle">Mon 3</text>
+<text class="ls" x="195" y="368" text-anchor="middle">Bass/vox mix</text>
+
+<!-- Mon 2 — Guitar/vox, in front of guitarist -->
+<rect class="monitor" x="567" y="322" width="76" height="30" rx="6"/>
+<text class="mon-label" x="605" y="341" text-anchor="middle">Mon 2</text>
+<text class="ls" x="605" y="368" text-anchor="middle">Guitar/vox mix</text>
+
+<!-- ==================== FRONT ROW: Singer ==================== -->
+
+<rect class="performer" x="345" y="375" width="110" height="44" rx="8"/>
+<text class="lt" x="400" y="401" text-anchor="middle" fill="#0F6E56">Singer</text>
+
+<!-- Mon 1 — Singer, at front edge -->
+<rect class="monitor" x="362" y="434" width="76" height="30" rx="6"/>
+<text class="mon-label" x="400" y="453" text-anchor="middle">Mon 1</text>
+<text class="ls" x="448" y="453" text-anchor="start">Singer mix</text>
+
+<!-- ==================== STAGE EDGE LABEL ==================== -->
+
+<text class="ls" x="400" y="498" text-anchor="middle">Stage front edge</text>
+
+<!-- ==================== OFF STAGE: Mixer ==================== -->
+
+<rect class="mixer" x="18" y="120" width="68" height="52" rx="8"/>
+<text class="mixer-text" x="52" y="142" text-anchor="middle">Mixer</text>
+<text class="mixer-sub" x="52" y="158" text-anchor="middle">Off stage · SR</text>
+
+<!-- Mixer hint arrow pointing to stage -->
+<path class="arrow-hint" d="M86 146 L98 146" marker-end="url(#hint)"/>
+
+<!-- ==================== FOH SPEAKERS ==================== -->
+
+<rect class="foh" x="24" y="370" width="60" height="80" rx="6"/>
+<text class="lt" x="54" y="404" text-anchor="middle" fill="#185FA5">FOH</text>
+<text class="ls" x="54" y="420" text-anchor="middle">R</text>
+<text class="ls" x="54" y="436" text-anchor="middle">On stand</text>
+
+<rect class="foh" x="716" y="370" width="60" height="80" rx="6"/>
+<text class="lt" x="746" y="404" text-anchor="middle" fill="#185FA5">FOH</text>
+<text class="ls" x="746" y="420" text-anchor="middle">L</text>
+<text class="ls" x="746" y="436" text-anchor="middle">On stand</text>
+
+<!-- ==================== SUB ==================== -->
+
+<rect class="sub-box" x="365" y="530" width="70" height="44" rx="8"/>
+<text class="lt" x="400" y="550" text-anchor="middle" fill="#185FA5">Sub</text>
+<text class="ls" x="400" y="566" text-anchor="middle">Active</text>
+<text class="ls" x="400" y="590" text-anchor="middle">Centre front — on floor</text>
+
+<!-- ==================== AUDIENCE ==================== -->
+
+<text class="ls" x="400" y="630" text-anchor="middle">Audience</text>
+<path d="M370 642 L400 656 L430 642" fill="none" stroke="#D3D1C7" stroke-width="1"/>
+
+<!-- ==================== MONITOR ANGLE HINTS ==================== -->
+
+<!-- Mon 1 fires back at singer -->
+<path d="M394 434 L400 428 L406 434" fill="none" stroke="#BA7517" stroke-width="1.5" stroke-linecap="round"/>
+
+<!-- Mon 2 fires back at guitarist -->
+<path d="M599 322 L605 316 L611 322" fill="none" stroke="#BA7517" stroke-width="1.5" stroke-linecap="round"/>
+
+<!-- Mon 3 fires back at bassist -->
+<path d="M189 322 L195 316 L201 322" fill="none" stroke="#BA7517" stroke-width="1.5" stroke-linecap="round"/>
+
+<!-- Mon 4 fires back at drummer -->
+<path d="M394 182 L400 176 L406 182" fill="none" stroke="#BA7517" stroke-width="1.5" stroke-linecap="round"/>
+
+<defs>
+<marker id="hint" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#D3D1C7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker>
+</defs>
+
+</svg>
+</div>
+
+<div class="legend">
+<div class="legend-item"><div class="legend-swatch" style="background:#E1F5EE;border-color:#5DCAA5"></div>Performers</div>
+<div class="legend-item"><div class="legend-swatch" style="background:#EEEDFE;border-color:#AFA9EC"></div>Amps / instruments</div>
+<div class="legend-item"><div class="legend-swatch" style="background:#FCEBEB;border-color:#F09595"></div>Drums</div>
+<div class="legend-item"><div class="legend-swatch" style="background:#FAEEDA;border-color:#EF9F27"></div>Active monitors</div>
+<div class="legend-item"><div class="legend-swatch" style="background:#E6F1FB;border-color:#85B7EB"></div>FOH / Sub</div>
+<div class="legend-item"><div class="legend-swatch" style="background:#2C2C2A;border-color:#2C2C2A"></div>Mixer (off stage)</div>
+</div>
+
+<div class="note">
+<strong>Placement recommendations:</strong>
+<ul>
+<li><strong>Monitors</strong> — each wedge sits on the floor in front of its performer, angled up at ear height. The small chevrons (^) show the direction each monitor fires. Always aim monitors away from the nearest open mic to minimise feedback.</li>
+<li><strong>Sub</strong> — relocated from behind drums to centre front, on the floor below or in front of the stage. This puts low end where the audience is and keeps it out of the drum mics.</li>
+<li><strong>FOH tops</strong> — on stands either side of the stage, raised so the tweeter is at or above audience head height. This helps sound throw over the front rows.</li>
+<li><strong>Amps</strong> — behind each player. Since PA supports the amps rather than replacing them, consider angling amps slightly across the stage so the player hears themselves without excessive volume hitting the audience directly.</li>
+<li><strong>Mixer</strong> — off stage, back right (audience perspective). With app control from phones, it doesn't need to be physically accessible during the gig. Keep it ventilated and close to inputs for short cable runs.</li>
+</ul>
+</div>
+
+<footer>Stage layout plan · 4-piece covers band · Pub and club venues</footer>
+
+</body>
+</html>
